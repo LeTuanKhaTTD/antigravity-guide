@@ -1,0 +1,503 @@
+/* ==========================================================================
+   Google Antigravity Guide — Custom Dark Mode UI Styles
+   Palette: #0B0F19 (bg), #111827 (card), #3B82F6 -> #8B5CF6 (brand gradient)
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #0b0f19;
+  --bg-card: #111827;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Ambient Orbs & Subtle Grid Background */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 40%, transparent 100%);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.22;
+}
+
+.orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+}
+
+.orb-2 {
+  width: 540px;
+  height: 540px;
+  top: 220px;
+  right: -180px;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+}
+
+/* Typography Accents */
+.gradient-text {
+  background: linear-gradient(120deg, #60a5fa 0%, #3b82f6 38%, #a78bfa 72%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+}
+
+.code-chip {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.12rem 0.48rem;
+  border-radius: 0.45rem;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+  white-space: nowrap;
+}
+
+/* Navbar Active Link */
+.nav-link.is-active {
+  color: #ffffff;
+  background: rgba(59, 130, 246, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.3);
+}
+
+/* Cards Hover & Depth */
+.feature-card,
+.prompt-card,
+.step-card {
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.feature-card:hover,
+.prompt-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.42);
+  box-shadow: 0 18px 40px -18px rgba(59, 130, 246, 0.35);
+}
+
+.step-card:hover {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* Interactive Prompt Builder Panel & Inputs */
+.shared-params-panel {
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.14), transparent 46%),
+    radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.12), transparent 50%),
+    #111827;
+}
+
+.builder-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #0b0f19;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.8125rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.builder-input::placeholder {
+  color: #64748b;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.builder-input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  background: #0d1424;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.builder-input-sm {
+  padding: 0.48rem 0.72rem;
+  border-radius: 0.65rem;
+  font-size: 0.775rem;
+}
+
+.card-custom-fields {
+  padding: 0.75rem;
+  border-radius: 0.85rem;
+  background: rgba(11, 15, 25, 0.65);
+  border: 1px dashed rgba(96, 165, 250, 0.26);
+}
+
+.card-field-label {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 0.3rem;
+}
+
+/* Highlighted Live Variables inside Prompt Code Box */
+.prompt-var {
+  display: inline;
+  padding: 0.06rem 0.36rem;
+  border-radius: 0.35rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.prompt-var.is-placeholder {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px dashed rgba(96, 165, 250, 0.45);
+}
+
+.prompt-var.is-filled {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+}
+
+#save-shared-params.is-saved {
+  background: linear-gradient(90deg, #059669, #10b981) !important;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
+}
+
+/* Prompt Filter Tabs */
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition: all 0.24s ease;
+}
+
+.filter-tab:hover {
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.45);
+  background: #161f31;
+}
+
+.filter-tab .filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.07);
+  transition: all 0.24s ease;
+}
+
+.filter-tab.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-color: transparent;
+  box-shadow: 0 10px 24px -10px rgba(59, 130, 246, 0.6);
+}
+
+.filter-tab.is-active .filter-count {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Smooth Prompt Card Filtering */
+.prompt-card.is-filtered-out {
+  display: none;
+}
+
+.prompt-card.is-filtering-in {
+  animation: promptFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes promptFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Prompt Box Custom Scrollbar */
+.prompt-box {
+  white-space: pre-wrap;
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.5) transparent;
+}
+
+.prompt-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.prompt-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prompt-box::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.45);
+  border-radius: 9999px;
+}
+
+/* Copy Button Success State */
+.copy-prompt-btn.is-copied {
+  background: linear-gradient(90deg, #059669, #10b981) !important;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+}
+
+/* ==========================================================================
+   Step 3 — Interactive UI Hotspots & Tabs
+   ========================================================================== */
+.ui-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  transition: transform 0.22s ease;
+}
+
+.ui-hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.14);
+}
+
+.hotspot-num {
+  position: relative;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  background: #1e293b;
+  border: 2px solid #60a5fa;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  transition: all 0.25s ease;
+}
+
+.hotspot-ping {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.42);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ui-hotspot.is-active .hotspot-num {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-color: #ffffff;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35), 0 8px 24px rgba(59, 130, 246, 0.55);
+}
+
+.ui-hotspot.is-active .hotspot-ping {
+  opacity: 1;
+  animation: hotspotPulse 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.guide-tab {
+  background: #0b0f19;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.guide-tab:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: #101726;
+}
+
+.guide-tab .tab-index {
+  width: 28px;
+  height: 28px;
+  border-radius: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.32);
+  transition: all 0.25s ease;
+}
+
+.guide-tab.is-active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.14));
+  border-color: rgba(96, 165, 250, 0.7);
+  box-shadow: 0 10px 28px -14px rgba(59, 130, 246, 0.55);
+}
+
+.guide-tab.is-active .tab-index {
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   Section 5 — Security Highlight Banner (Amber / Orange Glow)
+   ========================================================================== */
+.security-banner {
+  position: relative;
+  background:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 48%),
+    radial-gradient(circle at bottom left, rgba(249, 115, 22, 0.12), transparent 52%),
+    #141210;
+  border: 1.5px solid rgba(245, 158, 11, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(251, 191, 36, 0.15),
+    0 0 42px -10px rgba(245, 158, 11, 0.35),
+    0 24px 50px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   Section 6 — Smooth FAQ Accordion
+   ========================================================================== */
+.faq-item {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item.is-open {
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow: 0 12px 30px -16px rgba(59, 130, 246, 0.35);
+}
+
+.faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.faq-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-item.is-open .faq-content {
+  grid-template-rows: 1fr;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(180deg);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(59, 130, 246, 0.15);
+}
+
+/* Subtle Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .ui-hotspot {
+    width: 22px;
+    height: 22px;
+  }
+  .hotspot-num {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    border-width: 1.5px;
+  }
+  .ui-hotspot.is-active .hotspot-num {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hotspot-ping {
+    animation: none !important;
+  }
+}
